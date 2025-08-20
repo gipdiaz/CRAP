@@ -79,6 +79,22 @@
                         </Anchor>
                     </Anchors>
                 </Texture>
+                <Texture name="$parentLeaderIcon" file="Interface\GroupFrame\UI-Group-LeaderIcon" hidden="true">
+                    <Size x="16" y="16" />
+                    <Anchors>
+                        <Anchor point="TOPLEFT" relativeTo="$parent">
+                            <Offset x="2" y="-2" />
+                        </Anchor>
+                    </Anchors>
+                </Texture>
+                <Texture name="$parentAssistantIcon" file="Interface\GroupFrame\UI-Group-AssistantIcon" hidden="true">
+                    <Size x="16" y="16" />
+                    <Anchors>
+                        <Anchor point="TOPLEFT" relativeTo="$parent">
+                            <Offset x="2" y="-2" />
+                        </Anchor>
+                    </Anchors>
+                </Texture>
             </Layer>
             <Layer level='ARTWORK'>
                 <FontString name="$parentNameText" font="Fonts\FRIZQT__.TTF" justifyH="LEFT">

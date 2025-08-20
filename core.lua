@@ -6,6 +6,7 @@ CRAP = CreateFrame('Frame', nil, UIParent)
 CRAP:RegisterEvent('PLAYER_ENTERING_WORLD')
 CRAP:RegisterEvent('PARTY_MEMBERS_CHANGED')
 CRAP:RegisterEvent('RAID_ROSTER_UPDATE')
+CRAP:RegisterEvent('PARTY_LEADER_CHANGED')
 
 local function HandleEvent()
 	if event == 'PLAYER_ENTERING_WORLD' then
@@ -170,6 +171,7 @@ function CRAP:UpdateMember(frame, mock)
       end
 
       CRAP:UpdateMemberAuras(frame)
+      CRAP:UpdateMemberLeadership(frame, mock)
       if not mock then
          CRAP:UpdateMemberHealth(frame)
          CRAP:UpdateMemberPower(frame)
@@ -261,4 +263,70 @@ function CRAP:UpdateMemberPower(frame)
    local power = _G[frame:GetName() .. 'PowerBar']
    power:SetMinMaxValues(0, UnitManaMax(member))
 	power:SetValue(UnitMana(member))
+end
+
+function CRAP:UpdateMemberLeadership(frame, mock)
+   local unit = frame.unit
+   local leaderIcon = _G[frame:GetName() .. 'LeaderIcon']
+   local assistantIcon = _G[frame:GetName() .. 'AssistantIcon']
+   
+   if not leaderIcon or not assistantIcon then
+      return
+   end
+   
+   -- Hide both icons by default
+   leaderIcon:Hide()
+   assistantIcon:Hide()
+   
+   if mock then
+      -- In mock mode, don't show any leadership icons
+      return
+   end
+   
+   if not unit or not UnitExists(unit) then
+      return
+   end
+   
+   -- Check if unit is the group/raid leader
+   local isLeader = false
+   if GetNumRaidMembers() > 0 then
+      -- In a raid
+      local name = UnitName(unit)
+      if name then
+         for i = 1, GetNumRaidMembers() do
+            local raidName, raidRank = GetRaidRosterInfo(i)
+            if raidName == name and raidRank == 2 then -- Rank 2 = Leader
+               isLeader = true
+               break
+            end
+         end
+      end
+   elseif GetNumPartyMembers() > 0 then
+      -- In a party
+      if UnitIsPartyLeader(unit) then
+         isLeader = true
+      end
+   end
+   
+   -- Check if unit is an assistant (only in raids)
+   local isAssistant = false
+   if GetNumRaidMembers() > 0 and not isLeader then
+      local name = UnitName(unit)
+      if name then
+         for i = 1, GetNumRaidMembers() do
+            local raidName, raidRank = GetRaidRosterInfo(i)
+            if raidName == name and raidRank == 1 then -- Rank 1 = Assistant
+               isAssistant = true
+               break
+            end
+         end
+      end
+   end
+   
+   -- Show appropriate icon
+   if isLeader then
+      leaderIcon:Show()
+   elseif isAssistant then
+      assistantIcon:Show()
+   end
 end
