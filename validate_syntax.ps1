@@ -1,41 +1,41 @@
-# CRAP Addon - Script de Validación de Sintaxis
-# Uso: .\validate_syntax.ps1
+# CRAP Addon - Syntax Validation Script
+# Usage: .\validate_syntax.ps1
 # 
-# IMPORTANTE: Solo valida sintaxis Lua, NO funciones específicas de WoW
-# Los errores de funciones como CreateFrame, UnitIsPartyLeader, etc. son NORMALES
+# IMPORTANT: Only validates Lua syntax, NOT WoW-specific functions
+# Errors from functions like CreateFrame, UnitIsPartyLeader, etc. are NORMAL
 
-Write-Host "=== CRAP ADDON - VALIDACIÓN DE SINTAXIS ===" -ForegroundColor Cyan
-Write-Host "⚠️  NOTA: Errores de funciones de WoW (CreateFrame, etc.) son normales" -ForegroundColor Yellow
+Write-Host "=== CRAP ADDON - SYNTAX VALIDATION ===" -ForegroundColor Cyan
+Write-Host "⚠️  NOTE: WoW function errors (CreateFrame, etc.) are normal" -ForegroundColor Yellow
 Write-Host ""
 
-# Archivos principales a validar
+# Main files to validate
 $mainFiles = @('core.lua', 'options.lua', 'scripts.lua')
 $libFiles = Get-ChildItem 'libs/*.lua' -Name
 $pluginFiles = Get-ChildItem 'plugins/*.lua' -Name
 
-Write-Host "📁 ARCHIVOS PRINCIPALES:" -ForegroundColor Green
+Write-Host "📁 MAIN FILES:" -ForegroundColor Green
 foreach ($file in $mainFiles) {
     if (Test-Path $file) {
-        $result = lua -e "local f, err = loadfile('$file'); if f then print('✅ $file : Sintaxis OK') else print('❌ $file : Error - ' .. err) end" 2>&1
+        $result = lua -e "local f, err = loadfile('$file'); if f then print('✅ $file : Syntax OK') else print('❌ $file : Error - ' .. err) end" 2>&1
         Write-Host "   $result"
     } else {
-        Write-Host "   ❌ $file : Archivo no encontrado" -ForegroundColor Red
+        Write-Host "   ❌ $file : File not found" -ForegroundColor Red
     }
 }
 
-Write-Host "`n📚 LIBRERÍAS:" -ForegroundColor Green
+Write-Host "`n📚 LIBRARIES:" -ForegroundColor Green
 foreach ($file in $libFiles) {
     $fullPath = "libs/$file"
-    $result = lua -e "local f, err = loadfile('$fullPath'); if f then print('✅ $file : Sintaxis OK') else print('❌ $file : Error - ' .. err) end" 2>&1
+    $result = lua -e "local f, err = loadfile('$fullPath'); if f then print('✅ $file : Syntax OK') else print('❌ $file : Error - ' .. err) end" 2>&1
     Write-Host "   $result"
 }
 
 Write-Host "`n🔌 PLUGINS:" -ForegroundColor Green
 foreach ($file in $pluginFiles) {
     $fullPath = "plugins/$file"
-    $result = lua -e "local f, err = loadfile('$fullPath'); if f then print('✅ $file : Sintaxis OK') else print('❌ $file : Error - ' .. err) end" 2>&1
+    $result = lua -e "local f, err = loadfile('$fullPath'); if f then print('✅ $file : Syntax OK') else print('❌ $file : Error - ' .. err) end" 2>&1
     Write-Host "   $result"
 }
 
-Write-Host "`n=== VALIDACIÓN COMPLETADA ===" -ForegroundColor Cyan
-Write-Host "🎯 Para probar funcionalidad: copiar addon a WoW y testear in-game" -ForegroundColor Yellow
+Write-Host "`n=== VALIDATION COMPLETED ===" -ForegroundColor Cyan
+Write-Host "🎯 To test functionality: copy addon to WoW and test in-game" -ForegroundColor Yellow
